@@ -5,10 +5,9 @@ import heroImg from './assets/hero.png'
 import Header from './components/Header'
 import './App.css'
 import { Outlet } from 'react-router-dom'
-
+import AuthProvider from './utils/AuthContext'
 
 function App() {
-  const [count, setCount] = useState(0)
 
   return (
     <>
@@ -119,11 +118,15 @@ function App() {
       {/* <div className="ticks"></div>
       <section id="spacer"></section> */}
 
-      <Header />
 
-      <Suspense fallback={<h2>Loading...</h2>}>
-        <Outlet />
-      </Suspense>
+      <AuthProvider>
+        <Header />
+
+
+        <Suspense fallback={<h2>Loading...</h2>}>
+          <Outlet />
+        </Suspense>
+      </AuthProvider>
 
     </>
   )

@@ -1,5 +1,7 @@
 import React from 'react'
+import { Navigate } from 'react-router-dom';
 import { styled } from 'styled-components'
+import { useNavigate } from 'react-router-dom';
 
 
 const Page = styled.div`
@@ -69,6 +71,7 @@ const Page = styled.div`
 `;
 
 export default function LandingPage() {
+  const navigate = useNavigate()
   return (
     <Page>
       <h1>Document Title</h1>
@@ -76,7 +79,7 @@ export default function LandingPage() {
       <p>
         Lorem ipsum dolor sit amet, consectetur adipisicing elit.
       </p>
-      <button className="btn absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">Get Started</button>
+      <button className="btn absolute top-3/4 left-1/2 -translate-x-1/2 -translate-y-1/2" onClick={() => navigate('/login')}>Get Started</button>
     </Page>
   );
 }

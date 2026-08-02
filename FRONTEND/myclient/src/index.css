@@ -123,3 +123,7 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 }
+
+input:focus{
+  border:2px solid #025375;
+}

@@ -3,9 +3,11 @@
 from djoser.serializers import UserSerializer
 from django.contrib.auth import get_user_model
 from djoser.serializers import UserCreateSerializer
+from rest_framework import serializers
 User = get_user_model()
 
 class CustomUserSerializer(UserSerializer):
+    groups = serializers.SlugRelatedField(many=True, read_only=True, slug_field='name')
     class Meta(UserSerializer.Meta):
         model = User
         fields = (
@@ -16,6 +18,7 @@ class CustomUserSerializer(UserSerializer):
             "last_name",
             "is_staff",
             "is_active",
+            "groups",
             "date_joined",
         )
 

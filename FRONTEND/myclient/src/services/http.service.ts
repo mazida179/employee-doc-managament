@@ -1,4 +1,4 @@
-import axios, { type AxiosRequestConfig, type AxiosInstance } from 'axios';
+import axios, { type AxiosRequestConfig, type AxiosInstance, type InternalAxiosRequestConfig } from 'axios';
 
 type RequestMethods = "GET" | "POST" | "PUT" | "PATCH" | "DELETE"
 
@@ -94,6 +94,25 @@ class HttpService {
 
     constructor(baseURL: string) {
         this.http = axios.create({ baseURL })
+
+        //Argument of type '(config: IntersectionObserver) => InternalAxiosRequestConfig<any>' is not assignable to parameter of type 'AxiosInterceptorFulfilled<InternalAxiosRequestConfig<any>>'.
+  //Types of parameters 'config' and 'value' are incompatible.
+
+        this.http.interceptors.request.use(this.requestInterceptor.bind(this), (error)=>Promise.reject(error))
+    }
+
+
+    private requestInterceptor(config:InternalAxiosRequestConfig):InternalAxiosRequestConfig{
+
+        const accessToken = localStorage.getItem('access')
+
+        if(!accessToken){
+            return config 
+        }
+
+        config.headers.Authorization = `Bearer ${accessToken}` 
+
+        return config 
     }
 
     private async request<T>(config: AxiosRequestConfig): Promise<T> {

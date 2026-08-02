@@ -6,6 +6,7 @@ export type User = {
     "last_name":string,
     "is_staff":string,
     "is_active":string,
+    "groups":string[],
     "data_joined":string
 }
 

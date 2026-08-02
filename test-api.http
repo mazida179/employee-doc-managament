@@ -13,18 +13,18 @@ POST http://127.0.0.1:8000/api/users/ HTTP/1.1
 Content-Type: application/json
 
 {
-    "username":"user9",
+    "username":"user13",
     "password":"test@123",
     "re_password":"test@123",
-    "email":"user9@gmail.com",
-    "first_name":"Gaurav",
-    "last_name":"Shukla"
+    "email":"user13@gmail.com",
+    "first_name":"Akaash",
+    "last_name":"Burmon"
 }
 
 ###
 GET http://127.0.0.1:8000/api/users/ HTTP/1.1
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzg1MTM0MjQ1LCJpYXQiOjE3ODUwNDc4NDUsImp0aSI6IjY1ZjQ5OTViNzI0MTQzOTg5ODM5ZDk1MDQ4NzdkNmRlIiwidXNlcl9pZCI6IjEifQ.VHCK8IbhfHSVEOj06FRT1cpCbwFrn8o9upu5H_CDVKY
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzg1NTEwNzQ0LCJpYXQiOjE3ODU0MjQzNDQsImp0aSI6Ijc4ZjI5ZWY1YzVjMjQzMWY5YjQ0YzI5N2FhMjlmN2VjIiwidXNlcl9pZCI6IjEifQ.CT3NfaWqFzAt_RGsAQklF2dv0UupHwrRPJbCvDPoKKU
 
 ###
 POST http://127.0.0.1:8000/api/users/resend_activation/ HTTP/1.1
